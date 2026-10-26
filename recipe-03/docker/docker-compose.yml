@@ -1,9 +1,7 @@
-version: "3.7"
-
 services:
 
   web:
-    image: nginx:1.17
+    image: nginx:1.30
     ports:
       - 80:80
     volumes:
@@ -14,7 +12,7 @@ services:
       - mariadb
 
   php:
-    image: php:7.2-fpm
+    image: php:8.4-fpm
     volumes:
       - /var/www/docker-study.loc/recipe-03/php:/var/www/myapp
       - /var/www/docker-study.loc/recipe-03/docker/php.ini:/usr/local/etc/php/php.ini
@@ -22,17 +20,18 @@ services:
       - mariadb
 
   mariadb:
-    image: mariadb:10.4
+    image: mariadb:12.3
     restart: always
-    command: "mysqld --init-file /data/application/init.sql"
+    command: "mariadbd --init-file /data/application/init.sql"
     volumes:
       - mariadb-data:/var/lib/mysql
       - ./init.sql:/data/application/init.sql
     environment:
-      MYSQL_ROOT_PASSWORD: qwerty
+      MARIADB_ROOT_PASSWORD: qwerty
+      MARIADB_AUTO_UPGRADE: "1"
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
+    image: phpmyadmin:5.2
     ports:
       - 8000:80
     environment:

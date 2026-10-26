@@ -1,9 +1,7 @@
-version: "3.7"
-
 services:
 
   web:
-    image: nginx:1.17
+    image: nginx:1.30
     ports:
       - 80:80
     volumes:
@@ -13,7 +11,10 @@ services:
       - php
 
   php:
+    build: .
     image: php-xdebug-custom
+    extra_hosts:
+      - host.docker.internal:host-gateway
     volumes:
       - /var/www/docker-study.loc/recipe-09/php:/var/www/myapp
       - /var/www/docker-study.loc/recipe-09/docker/php.ini:/usr/local/etc/php/php.ini

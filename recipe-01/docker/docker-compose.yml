@@ -1,9 +1,7 @@
-version: "3.7"
-
 services:
 
   web:
-    image: nginx:1.17
+    image: nginx:1.30
     ports:
       - 80:80
     volumes:

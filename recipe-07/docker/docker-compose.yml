@@ -1,9 +1,7 @@
-version: "3.7"
-
 services:
 
   redis:
-    image: redis:latest
+    image: redis:8
     ports:
       - 6379:6379
     command: ["redis-server", "--appendonly", "yes"]

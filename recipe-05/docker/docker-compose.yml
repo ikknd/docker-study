@@ -1,9 +1,7 @@
-version: "3.7"
-
 services:
 
   web:
-    image: nginx:1.17
+    image: nginx:1.30
     ports:
       - 80:80
     volumes:
@@ -13,7 +11,7 @@ services:
       - php
 
   php:
-    image: php:7.2-fpm
+    image: php:8.4-fpm
     volumes:
       - /var/www/docker-study.loc/recipe-05/php:/var/www/myapp
       - /var/www/docker-study.loc/recipe-05/docker/php.ini:/usr/local/etc/php/php.ini
@@ -21,7 +19,7 @@ services:
       - redis
 
   redis:
-    image: redis:latest
+    image: redis:8
     ports:
       - 6379:6379
     command: ["redis-server", "--appendonly", "yes"]
@@ -29,7 +27,7 @@ services:
       - redis-data:/data
 
   composer:
-    image: composer:1.9
+    image: composer:2
     command: ["composer", "install"]
     volumes:
       - /var/www/docker-study.loc/recipe-05/php:/app
